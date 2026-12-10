@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,m\\ge 1$ be integers",
+      "id": "dimensions-and-indexing",
+      "lean_fragment": "∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$K\\subseteq\\mathbb{R}^n$ be a nonempty closed convex set",
+      "id": "feasible-set",
+      "lean_fragment": "K.Nonempty → IsClosed K → Convex ℝ K →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$f_1,\\ldots,f_m\\colon\\mathbb{R}^n\\to\\mathbb{R}$ be continuous convex functions",
+      "id": "objective-family",
+      "lean_fragment": "(f : Fin m → EuclideanSpace ℝ (Fin n) → ℝ),\n      K.Nonempty → IsClosed K → Convex ℝ K →\n      (∀ i, Continuous (f i)) → (∀ i, ConvexOn ℝ Set.univ (f i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\{z\\in K\\mid \\nexists\\,u\\in K\\text{ such that }f_i(u)<f_i(z)\\text{ for every }i=1,\\ldots,m\\}.",
+      "id": "weak-pareto-membership",
+      "lean_fragment": "{z | z ∈ K ∧ ¬ ∃ u ∈ K, ∀ i, f i u < f i z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{Sol}^{w}(K,f)$ connected for every such choice of $n,m,K,f$?",
+      "id": "connectedness",
+      "lean_fragment": "IsPreconnected {z | z ∈ K ∧ ¬ ∃ u ∈ K, ∀ i, f i u < f i z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty weak Pareto solution set counts as connected.",
+      "id": "empty-solution-set",
+      "lean_fragment": "/-- Connectedness includes the empty set, as in Hieu's paper. -/",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb2eac5e0ab486bce0d34d381bbc45e8c8b87923",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses this universal question in finite-dimensional Euclidean spaces, including the paper’s convention for an empty weak solution set. The fixed Lean counterexample refutes it using two objectives on a closed convex unbounded strip.",
+      "credit": "Vu Trung Hieu states the question in arXiv:2610.01029v1, p. 9, §4.3, final paragraph. The subsequent formal refutation is the Trureturing declaration D5.S3.Analytic.Convexity.WeakParetoDisconnected.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4.",
+      "motivation": "Hieu’s Theorem 1 establishes connectedness for convex polynomial data without boundedness. The second question in §4.3 asks whether closed convex feasibility and continuous convex objectives suffice.",
+      "statement": "Let $n,m\\ge 1$ be integers, let $K\\subseteq\\mathbb{R}^n$ be a nonempty closed convex set, and let $f_1,\\ldots,f_m\\colon\\mathbb{R}^n\\to\\mathbb{R}$ be continuous convex functions. Define the weak Pareto solution set by\n$$\n\\operatorname{Sol}^{w}(K,f)=\n\\{z\\in K\\mid \\nexists\\,u\\in K\\text{ such that }f_i(u)<f_i(z)\\text{ for every }i=1,\\ldots,m\\}.\n$$\nIs $\\operatorname{Sol}^{w}(K,f)$ connected for every such choice of $n,m,K,f$?",
+      "title": "Hieu's question on weak Pareto connectedness for continuous convex objectives"
+    },
+    "zh": {
+      "contribution": "冻结目标在有限维欧氏空间中表述原文的全称问题，并采用原文对空解集的约定。固定 Lean 声明给出无界闭凸条带上的双目标反例，从而否证该命题。",
+      "credit": "原提问由 Vu Trung Hieu 在 arXiv:2610.01029v1 第 9 页第 4.3 节末段提出。后续形式化否证归功于 Trureturing 固定提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 中的 D5.S3.Analytic.Convexity.WeakParetoDisconnected.result。",
+      "motivation": "Hieu 的定理 1 在凸多项式数据下无需有界性即可得到连通性。第 4.3 节第二问进一步考察闭凸可行集和连续凸目标是否足以保证该结论。",
+      "statement": "设 $n,m\\ge 1$ 为整数，$K\\subseteq\\mathbb{R}^n$ 为非空闭凸集，$f_1,\\ldots,f_m\\colon\\mathbb{R}^n\\to\\mathbb{R}$ 为连续凸函数。定义弱帕累托解集\n$$\n\\operatorname{Sol}^{w}(K,f)=\\{z\\in K\\mid \\nexists\\,u\\in K\\text{ 使得对每个 }i=1,\\ldots,m,\\ f_i(u)<f_i(z)\\}.\n$$\n对所有满足上述条件的 $n,m,K,f$，$\\operatorname{Sol}^{w}(K,f)$ 是否连通？",
+      "title": "Hieu 关于连续凸目标下弱帕累托解集连通性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200922-4D62-WeakParetoConnectednessForContinuousConvexObjectives",
+  "review_scope": {
+    "boundary_cases": "The objectives can be constant and the feasible set can be a singleton, closed unbounded strip or the whole space. The weak solution set may be empty.",
+    "correspondence": {
+      "conclusion": "The paper’s convention for connectedness is captured by IsPreconnected of the weak Pareto set. The registered claim is the universal connectedness proposition.",
+      "correspondence": "Fin m indexes the same family as indices 1 to m. Expanding upstream claim and weakPareto yields the frozen proposition, so the fixed result proves its negation.",
+      "definitions": "Section 1 defines strict improvement using the negative interior of the ordering cone. Section 4.2 expands it to the conjunction of strict objective inequalities.",
+      "hypotheses": "The manuscript and Lean preserve finite positive dimensions and objective counts, nonempty closed convex feasibility, and continuity and convexity of all objectives on the whole Euclidean space.",
+      "reviewer": "site-review-1uLyzbhuZAXevas--o-Gl2U3g47d4PPlaQuVSQ6lgC0",
+      "scope": "The target follows the §4.3 continuous convex weak Pareto question. Hieu separately attributes the neighboring convex quadratic Pareto question to Nguyen Dong Yen.",
+      "source_statement": "Hieu v1 §4.3, p. 9, closing paragraph, second question asks if the weak Pareto solution set stays connected for closed convex K and continuous convex objectives that may be nonpolynomial."
+    },
+    "dependencies": "The frozen target imports only Mathlib and uses its Euclidean topology, convexity, real order and IsPreconnected. The disproof separately imports the pinned upstream module.",
+    "domains": "The decisions lie in EuclideanSpace ℝ (Fin n), the feasible set is a subset of that space, and the finitely many objectives are real-valued on the full space.",
+    "nonvacuity": "Singleton feasible sets with constant objectives satisfy all premises. The registered n = m = 2 instance has two weak solutions in disjoint open parts.",
+    "preparer": "site-publication-cb2eac5e0ab486bce0d34d381bbc45e8c8b87923",
+    "reviewer": "site-review-1uLyzbhuZAXevas--o-Gl2U3g47d4PPlaQuVSQ6lgC0",
+    "source_sha256": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89",
+    "target_digest": "e02d0f062f74ca3306f4191f9c1ef421d11dd81542b599337ec57899f60460aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vu Trung Hieu"
+    ],
+    "locator": "§4.3 “Scope of the hypotheses”, p. 9, second question in the final paragraph. Hieu asks “whether $\\mathrm{Sol}^{w}(K,f)$ is still connected in the general convex case, with $K$ closed convex and the $f_i$ convex and continuous but not necessarily polynomial”.",
+    "path": "README.md",
+    "prior_credit": "Vu Trung Hieu states the general continuous convex question in §4.3. Trureturing gives a counterexample with $n=m=2$ on the nonempty closed convex strip $K=[0,\\infty)\\times[0,2]$ with two continuous convex objectives.",
+    "revision": "cb2eac5e0ab486bce0d34d381bbc45e8c8b87923",
+    "sha256": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89"
+  },
+  "source_digest": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89",
+  "sources": {
+    "README.md": {
+      "sha256": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Connectedness includes the empty set, as in Hieu's paper. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ), 1 ≤ n → 1 ≤ m →\n    ∀ (K : Set (EuclideanSpace ℝ (Fin n)))\n      (f : Fin m → EuclideanSpace ℝ (Fin n) → ℝ),\n      K.Nonempty → IsClosed K → Convex ℝ K →\n      (∀ i, Continuous (f i)) → (∀ i, ConvexOn ℝ Set.univ (f i)) →\n      IsPreconnected {z | z ∈ K ∧ ¬ ∃ u ∈ K, ∀ i, f i u < f i z}\n",
+    "state": "preparing",
+    "target_digest": "e02d0f062f74ca3306f4191f9c1ef421d11dd81542b599337ec57899f60460aa"
+  },
+  "target_id": "proposition"
+}

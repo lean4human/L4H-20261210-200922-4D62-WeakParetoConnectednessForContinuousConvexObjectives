@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both parameters admit one. The paper uses dimension zero as an internal induction base on p. 7. In dimension zero a nonempty feasible set and its weak solution set are singletons for m ≥ 1.",
+      "clause": "dimensions-and-indexing",
+      "conclusion": "The conclusion must hold across all admissible dimensions and finite objective counts, so a single admissible instance can refute it.",
+      "definitions": "EuclideanSpace ℝ (Fin n) represents real finite-dimensional Euclidean space, and Fin m indexes the m objective functions.",
+      "dependencies": "Natural numbers, finite coordinate indices, real scalars and EuclideanSpace come from Mathlib.",
+      "hypotheses": "The inequalities on natural-number binders restrict the instances exactly to the positive integer parameters in the manuscript.",
+      "nonvacuity": "For example n = m = 1 admits the feasible singleton containing the origin and a constant objective defined on the whole line.",
+      "quantifiers": "The first two binders range independently over all positive integers, including dimension one and a single objective.",
+      "scope_and_credit": "The finite-dimensional and finite-objective setting is introduced by Vu Trung Hieu in §1 and is retained in the §4.3 general convex question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses admit a singleton, the whole space and lower-dimensional sets. Feasible-set nonemptiness leaves the solution set free to be empty.",
+      "clause": "feasible-set",
+      "conclusion": "The weak solution set is taken relative to the selected feasible K and its connectedness is tested in the Euclidean subspace topology.",
+      "definitions": "K.Nonempty requires a feasible point, IsClosed concerns the ambient Euclidean topology, and Convex ℝ uses real convex combinations.",
+      "dependencies": "The hypotheses use Mathlib set membership, Euclidean topology and real convexity. They introduce no constraint representation.",
+      "hypotheses": "Nonemptiness, closedness and convexity are the entire feasible-set hypothesis. Arbitrary unbounded sets satisfying them are allowed.",
+      "nonvacuity": "Both a singleton and the upstream planar strip satisfy the three hypotheses, with the strip furnishing an admissible unbounded example.",
+      "quantifiers": "For each pair of parameters, K ranges over subsets of the chosen ambient Euclidean space subject to the three following hypotheses.",
+      "scope_and_credit": "Hieu states feasible-set nonemptiness in §1 and asks about arbitrary closed convex K in §4.3. The polynomial-inequality representation belongs to Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family may contain repeated or constant functions, and may have a single member. Nonpolynomial continuous convex functions are included.",
+      "clause": "objective-family",
+      "conclusion": "For any eligible family, the solution-set condition compares all of its objective values at pairs of feasible points.",
+      "definitions": "Continuous is global continuity of the real-valued objective, and ConvexOn ℝ Set.univ is real convexity on the whole ambient space.",
+      "dependencies": "Continuity, real convexity, the univ set and the Euclidean domain are Mathlib notions.",
+      "hypotheses": "Each objective is defined on all of the real Euclidean space and must be both continuous and convex there.",
+      "nonvacuity": "A constant function is globally continuous and convex, and the fixed upstream declaration supplies a two-objective instance with the same premises.",
+      "quantifiers": "Every family indexed by Fin m is quantified globally. Each of the continuity and convexity premises applies to every coordinate function.",
+      "scope_and_credit": "Hieu explicitly extends the question to continuous convex objectives in §4.3. The earlier polynomial hypotheses belong to the published restricted theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 1 the formula is the usual minimizer condition on K. Objective ties are allowed among weak Pareto points.",
+      "clause": "weak-pareto-membership",
+      "conclusion": "The comprehension collects exactly the weak Pareto minimizers. Smaller objective values are improvements and ties in any coordinate defeat strict domination.",
+      "definitions": "The interior of the positive orthant in §1 turns its negative-cone condition into strict improvement in each coordinate, as written explicitly in §4.2.",
+      "dependencies": "The definition uses the real strict order, finite indexing and ordinary set and logical operations. No scalarization theorem occurs in the target.",
+      "hypotheses": "The membership formula uses feasibility of both candidate z and challenger u. The ambient objective domain remains the whole Euclidean space.",
+      "nonvacuity": "A constant objective makes every feasible point a weak solution. The upstream example has weak solutions on both sides of its separating open sets.",
+      "quantifiers": "For each feasible z, the negation excludes one feasible u that satisfies the strict inequality simultaneously for every objective index.",
+      "scope_and_credit": "The definition comes from Hieu §1 and §4.2. Remark 18 assigns the distinct Pareto solution concept to the neighboring Yen question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion is topological connectedness with the empty-set convention. The polynomial theorem separately establishes path-connectedness when its weak solution set is nonempty.",
+      "clause": "connectedness",
+      "conclusion": "The target states the positive universal connectedness proposition. The registered counterexample establishes its negation at n = m = 2.",
+      "definitions": "IsPreconnected expresses the no-separation property of a subset by relatively open subsets, with the induced Euclidean topology.",
+      "dependencies": "The topology and IsPreconnected come from Mathlib. The separate disproof imports the fixed Trureturing declaration and Target.",
+      "hypotheses": "The conclusion follows the closed convex feasible-set premises and the full-space continuous convex objective premises, with no requirement of boundedness.",
+      "nonvacuity": "The fixed refutation supplies a feasible strip and objectives satisfying every premise, with two actual weak solutions in distinct relatively open parts.",
+      "quantifiers": "Connectedness is asserted for every choice of dimensions, objectives and feasible set that satisfies all preceding implications.",
+      "scope_and_credit": "The original question is Vu Trung Hieu’s §4.3 second closing question. Trureturing provides the subsequent formal disproof of this universal proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With the real line as K and the identity map as the single objective, every feasible point has a smaller feasible competitor and the weak solution set is empty.",
+      "clause": "empty-solution-set",
+      "conclusion": "The target body implements the documented convention using IsPreconnected, which holds on the empty set.",
+      "definitions": "The §2 convention identifies connectedness with the absence of a separation into two nonempty relatively open parts, which allows the empty set.",
+      "dependencies": "Mathlib IsPreconnected supplies the empty-set convention. The adjacent doc comment states it explicitly in the frozen target.",
+      "hypotheses": "Only the feasible set is required to be nonempty. There is no optimizer-existence hypothesis on the weak Pareto solution set.",
+      "nonvacuity": "The empty outcome is a legitimate success case of connectedness. The upstream counterexample instead satisfies the premises and contains a weak solution in each separating open set.",
+      "quantifiers": "For any admissible parameters and data, the result concerns the weak solution set even when it contains no point.",
+      "scope_and_credit": "The empty-set convention is stated by Vu Trung Hieu in §2 on p. 2 and used in the proof of Theorem 1 in §4.1 on p. 8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80941558edbc423ecfcab1a40c511e751afaf173266a48dc450be6af2cb64edd",
+  "repository": "lean4human/L4H-20261210-200922-4D62-WeakParetoConnectednessForContinuousConvexObjectives",
+  "reviewer_operation": "site-review-1uLyzbhuZAXevas--o-Gl2U3g47d4PPlaQuVSQ6lgC0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The mathematical scope comes from Hieu v1 §4.3, p. 9, final paragraph, second question. Section 1 supplies the ambient space, nonempty feasibility and strict-order definition, §4.2 gives the coordinate formula, and §2 supplies the empty-set convention. The clauses cover independent positive dimensions and counts, arbitrary nonempty closed convex K, globally continuous convex objectives, exact weak Pareto membership and the universal connectedness conclusion. The separate polynomial theorem and the separately attributed Yen question have their own scopes.",
+  "source_digest": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89",
+  "target_id": "proposition"
+}
