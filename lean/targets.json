@@ -24,6 +24,30 @@
           "value": "当目标函数和约束函数均为凸多项式时，原文定理 1 无需有界性即可得到连通性。本题问在任意非空闭凸可行集上，目标函数的凸性和连续性是否足以保证连通性。"
         }
       },
+      "review": {
+        "boundary_cases": "The objectives can be constant and the feasible set can be a singleton, closed unbounded strip or the whole space. The weak solution set may be empty.",
+        "correspondence": {
+          "conclusion": "The paper’s convention for connectedness is captured by IsPreconnected of the weak Pareto set. The registered claim is the universal connectedness proposition.",
+          "correspondence": "Fin m indexes the same family as indices 1 to m. Expanding upstream claim and weakPareto yields the frozen proposition, so the fixed result proves its negation.",
+          "definitions": "Section 1 defines strict improvement using the negative interior of the ordering cone. Section 4.2 expands it to the conjunction of strict objective inequalities.",
+          "hypotheses": "The manuscript and Lean preserve finite positive dimensions and objective counts, nonempty closed convex feasibility, and continuity and convexity of all objectives on the whole Euclidean space.",
+          "reviewer": "site-review-1uLyzbhuZAXevas--o-Gl2U3g47d4PPlaQuVSQ6lgC0",
+          "scope": "The target follows the §4.3 continuous convex weak Pareto question. Hieu separately attributes the neighboring convex quadratic Pareto question to Nguyen Dong Yen.",
+          "source_statement": "Hieu v1 §4.3, p. 9, closing paragraph, second question asks if the weak Pareto solution set stays connected for closed convex K and continuous convex objectives that may be nonpolynomial."
+        },
+        "dependencies": "The frozen target imports only Mathlib and uses its Euclidean topology, convexity, real order and IsPreconnected. The disproof separately imports the pinned upstream module.",
+        "domains": "The decisions lie in EuclideanSpace ℝ (Fin n), the feasible set is a subset of that space, and the finitely many objectives are real-valued on the full space.",
+        "evidence": {
+          "audit_sha256": "f0b5f2baa1b47221ceb2d193a6c74b945d9cbdf541c24cafb6d446e7059e9278",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80941558edbc423ecfcab1a40c511e751afaf173266a48dc450be6af2cb64edd"
+        },
+        "nonvacuity": "Singleton feasible sets with constant objectives satisfy all premises. The registered n = m = 2 instance has two weak solutions in disjoint open parts.",
+        "preparer": "site-publication-cb2eac5e0ab486bce0d34d381bbc45e8c8b87923",
+        "reviewer": "site-review-1uLyzbhuZAXevas--o-Gl2U3g47d4PPlaQuVSQ6lgC0",
+        "source_sha256": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89",
+        "target_digest": "e02d0f062f74ca3306f4191f9c1ef421d11dd81542b599337ec57899f60460aa"
+      },
       "source": {
         "authors": [
           "Vu Trung Hieu"
@@ -34,7 +58,7 @@
         "revision": "cb2eac5e0ab486bce0d34d381bbc45e8c8b87923",
         "sha256": "0c0e577756981ff6804e281eceb0c451daceb5b76fae4ba3824deb4f15f35e89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e02d0f062f74ca3306f4191f9c1ef421d11dd81542b599337ec57899f60460aa"
     }
   }
